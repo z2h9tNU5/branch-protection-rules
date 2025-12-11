@@ -1,0 +1,56 @@
+{
+  "name": "Strict Main/Develop Branch Protection",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "~DEFAULT_BRANCH",
+        "refs/heads/develop"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "required_pull_request_reviews",
+      "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews": true,
+        "require_code_owner_reviews": false
+      }
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "require_code_owner_reviews": false,
+        "require_last_push_approval": true,
+        "required_approving_review_count": 1
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "required_check_contexts": []
+      }
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "updatable"
+    },
+    {
+      "type": "deletion",
+      "parameters": {
+        "allow_deletions": false
+      }
+    },
+    {
+      "type": "creation",
+      "parameters": {
+        "allow_creations": false
+      }
+    }
+  ],
+  "bypass_actors": []
+}
